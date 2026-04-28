@@ -880,10 +880,19 @@ int main(int argc, char **argv)
 			(unsigned long long)cgroup_filter_id, tracked_count);
 	}
 
+	bpf_program__set_autoattach(skel->progs.trace_open, false);
 	err = process_new_bpf__attach(skel);
 	if (err) {
 		fprintf(stderr, "Failed to attach BPF skeleton\n");
 		goto cleanup;
+	}
+	/* Best-effort attach for legacy sys_enter_open (pre-5.1 kernels only).
+	 * Silence libbpf's own print output during this expected-to-fail attempt. */
+	libbpf_set_print(NULL);
+	skel->links.trace_open = bpf_program__attach(skel->progs.trace_open);
+	libbpf_set_print(libbpf_print_fn);
+	if (!skel->links.trace_open) {
+		fprintf(stderr, "Note: sys_enter_open tracepoint not available on this kernel (5.1+), skipping\n");
 	}
 
 	rb = ring_buffer__new(bpf_map__fd(skel->maps.rb), handle_event, &pid_tracker, NULL);

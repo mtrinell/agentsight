@@ -1,0 +1,60 @@
+services:
+  # ── Travel Planner application services ─────────────────────────────────────
+
+  # MCP tool server – exposes travel planner tools over streamable-HTTP
+  travel-planner-mcp:
+    build: .
+    ports:
+      - "8001:8001"
+    command: ["uv", "run", "python", "-m", "travel_planner.tools.server", "--http", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      - LOG_FILE=/app/logs/mcp_server.json
+      - OTLP_HTTP_ENDPOINT=http://otel-collector:4318
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # A2A agent server – talks to the MCP server for tool execution
+  # Always exports OTLP to the collector; spans are silently dropped when the
+  # obs profile is not active (the SDK retries in the background without
+  # affecting application behaviour).
+  travel-planner:
+    build: .
+    ports:
+      - "8002:8002"
+    environment:
+      - LOG_FILE=/app/logs/travel_planner.json
+      - MCP_SERVER_URL=http://travel-planner-mcp:8001/mcp
+      - OTLP_HTTP_ENDPOINT=http://otel-collector:4318
+      - LITELLM_PROXY_BASE_URL=${LITELLM_PROXY_BASE_URL:-http://host.docker.internal:4000}
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ${LITELLM_CONFIG_PATH:-./litellm_config.yaml}:/app/litellm_config.yaml
+    restart: unless-stopped
+    depends_on:
+      travel-planner-mcp:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+
+  # OTel Collector – always starts with the app
+  # Trace file written to ./otel/data/otel-traces.json on the host
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    command: ["--config=/etc/otel/otel-collector-config.yaml"]
+    ports:
+      - "4317:4317"    # OTLP gRPC
+      - "4318:4318"    # OTLP HTTP  ← travel-planner sends here
+    volumes:
+      - ./otel/otel-collector-config.yaml:/etc/otel/otel-collector-config.yaml:ro
+      - ./otel/data:/data
+    restart: unless-stopped

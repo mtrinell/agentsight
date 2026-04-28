@@ -665,11 +665,22 @@ int main(int argc, char **argv)
 	// printf("Config: filter_mode=%d, min_duration_ms=%ld, commands=%d, pid=%d, initial_tracked_pids=%d\n", 
 	//        env.filter_mode, env.min_duration_ms, env.command_count, env.pid, tracked_count);
 
-	/* Attach tracepoints */
+	/* Attach tracepoints — attach most programs automatically, but handle
+	 * trace_open separately: sys_enter_open was removed in Linux 5.1+ (replaced
+	 * by sys_enter_openat), so failure there is non-fatal. */
+	bpf_program__set_autoattach(skel->progs.trace_open, false);
 	err = process_bpf__attach(skel);
 	if (err) {
 		fprintf(stderr, "Failed to attach BPF skeleton\n");
 		goto cleanup;
+	}
+	/* Best-effort attach for legacy sys_enter_open (pre-5.1 kernels only).
+	 * Silence libbpf's own print output during this expected-to-fail attempt. */
+	libbpf_set_print(NULL);
+	skel->links.trace_open = bpf_program__attach(skel->progs.trace_open);
+	libbpf_set_print(libbpf_print_fn);
+	if (!skel->links.trace_open) {
+		fprintf(stderr, "Note: sys_enter_open tracepoint not available on this kernel (5.1+), skipping\n");
 	}
 
 	/* Set up ring buffer polling with pid_tracker as context */

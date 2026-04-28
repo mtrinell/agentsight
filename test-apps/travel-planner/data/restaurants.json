@@ -1,0 +1,169 @@
+{
+  "restaurants": [
+    {
+      "id": "RS001",
+      "name": "The Fine Dining",
+      "location": "London",
+      "cuisine": "French",
+      "rating": 4.7,
+      "price_range": "$$$",
+      "available_slots": [
+        "20:00",
+        "21:00"
+      ]
+    },
+    {
+      "id": "RS002",
+      "name": "Pasta Paradise",
+      "location": "London",
+      "cuisine": "Italian",
+      "rating": 4.3,
+      "price_range": "$$",
+      "available_slots": [
+        "18:00",
+        "18:30",
+        "19:30",
+        "20:00",
+        "20:30"
+      ]
+    },
+    {
+      "id": "RS003",
+      "name": "Le Gourmet",
+      "location": "Paris",
+      "cuisine": "French",
+      "rating": 4.9,
+      "price_range": "$$$$",
+      "available_slots": [
+        "20:00",
+        "21:00"
+      ]
+    },
+    {
+      "id": "RS004",
+      "name": "Sushi Master",
+      "location": "London",
+      "cuisine": "Japanese",
+      "rating": 4.5,
+      "price_range": "$$$",
+      "available_slots": [
+        "18:00",
+        "20:00",
+        "21:00",
+        "22:00"
+      ]
+    }
+  ],
+  "reservations": [
+    {
+      "reservation_id": "BK-RS-0001",
+      "restaurant_id": "RS001",
+      "guest_name": "Traveler",
+      "date": "2026-03-15",
+      "time": "19:00",
+      "party_size": 1,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-02-09T11:52:41.630032"
+    },
+    {
+      "reservation_id": "BK-RS-0002",
+      "restaurant_id": "RS002",
+      "guest_name": "Traveler",
+      "date": "2026-03-15",
+      "time": "19:00",
+      "party_size": 1,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-02-09T11:53:05.976016"
+    },
+    {
+      "reservation_id": "BK-RS-0003",
+      "restaurant_id": "RS004",
+      "guest_name": "Traveler",
+      "date": "2026-03-15",
+      "time": "19:00",
+      "party_size": 1,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-02-09T11:53:49.205394"
+    },
+    {
+      "reservation_id": "BK-RS-0004",
+      "restaurant_id": "RS001",
+      "guest_name": "Traveler",
+      "date": "2024-03-15",
+      "time": "19:00",
+      "party_size": 2,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-03-02T10:31:30.054232"
+    },
+    {
+      "reservation_id": "BK-RS-0005",
+      "restaurant_id": "RS003",
+      "guest_name": "Traveler",
+      "date": "2024-04-10",
+      "time": "19:00",
+      "party_size": 1,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-03-02T10:31:56.594790"
+    },
+    {
+      "reservation_id": "BK-RS-0006",
+      "restaurant_id": "RS002",
+      "guest_name": "Traveler",
+      "date": "2024-03-15",
+      "time": "19:00",
+      "party_size": 2,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-03-02T10:32:10.004188"
+    },
+    {
+      "reservation_id": "BK-RS-0007",
+      "restaurant_id": "RS004",
+      "guest_name": "Traveler",
+      "date": "2026-03-15",
+      "time": "19:00",
+      "party_size": 2,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-03-02T10:38:27.518739"
+    },
+    {
+      "reservation_id": "BK-RS-0008",
+      "restaurant_id": "RS001",
+      "guest_name": "Traveler",
+      "date": "2026-03-15",
+      "time": "18:00",
+      "party_size": 2,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-03-02T10:43:22.763416"
+    },
+    {
+      "reservation_id": "BK-RS-0009",
+      "restaurant_id": "RS003",
+      "guest_name": "Traveler",
+      "date": "2026-04-10",
+      "time": "20:00",
+      "party_size": 1,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-03-09T16:01:12.091146"
+    },
+    {
+      "reservation_id": "BK-RS-0010",
+      "restaurant_id": "RS003",
+      "guest_name": "Traveler",
+      "date": "2026-04-10",
+      "time": "19:30",
+      "party_size": 1,
+      "email": "traveler@example.com",
+      "status": "confirmed",
+      "booked_at": "2026-04-28T12:41:32.051507"
+    }
+  ]
+}

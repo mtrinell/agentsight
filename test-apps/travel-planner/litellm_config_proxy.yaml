@@ -1,0 +1,63 @@
+# LiteLLM Configuration for Travel Planner
+# Defines models for each agent with fallback support
+
+model_list:
+  # Orchestrator - needs reasoning for parsing complex requests
+  - model_name: orchestrator
+    litellm_params:
+      model: litellm_proxy/gpt-4o-mini
+      api_base: os.environ/LITELLM_PROXY_BASE_URL
+      api_key: os.environ/OUTSHIFT_LITELLM_API_KEY
+
+  # Flight Agent - simple selection task
+  - model_name: flight_agent
+    litellm_params:
+      model: litellm_proxy/gpt-4o-mini
+      api_base: os.environ/LITELLM_PROXY_BASE_URL
+      api_key: os.environ/OUTSHIFT_LITELLM_API_KEY
+
+  # Hotel Agent - simple selection task
+  - model_name: hotel_agent
+    litellm_params:
+      model: litellm_proxy/gpt-4o-mini
+      api_base: os.environ/LITELLM_PROXY_BASE_URL
+      api_key: os.environ/OUTSHIFT_LITELLM_API_KEY
+
+  # Restaurant Agent - simple selection task
+  - model_name: restaurant_agent
+    litellm_params:
+      model: litellm_proxy/gpt-4o-mini
+      api_base: os.environ/LITELLM_PROXY_BASE_URL
+      api_key: os.environ/OUTSHIFT_LITELLM_API_KEY
+
+  # Transfer Agent - simple selection task
+  - model_name: transfer_agent
+    litellm_params:
+      model: litellm_proxy/gpt-4o-mini
+      api_base: os.environ/LITELLM_PROXY_BASE_URL
+      api_key: os.environ/OUTSHIFT_LITELLM_API_KEY
+
+  # Summarizer - needs creativity for tips/recommendations
+  - model_name: summarizer
+    litellm_params:
+      model: litellm_proxy/gpt-4o-mini
+      api_base: os.environ/LITELLM_PROXY_BASE_URL
+      api_key: os.environ/OUTSHIFT_LITELLM_API_KEY
+
+  # Default fallback model
+  - model_name: default
+    litellm_params:
+      model: litellm_proxy/gpt-4o-mini
+      api_base: os.environ/LITELLM_PROXY_BASE_URL
+      api_key: os.environ/OUTSHIFT_LITELLM_API_KEY
+
+# Router settings
+router_settings:
+  routing_strategy: simple-shuffle
+  num_retries: 3
+  timeout: 60
+
+# Optional: Observability settings (can be enabled when needed)
+# litellm_settings:
+#   success_callback: ["langfuse"]
+#   failure_callback: ["langfuse"]

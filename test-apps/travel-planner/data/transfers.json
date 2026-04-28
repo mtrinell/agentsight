@@ -1,0 +1,137 @@
+{
+  "transfers": [
+    {
+      "id": "TR001",
+      "type": "car_rental",
+      "provider": "RentACar",
+      "location": "London",
+      "vehicle": "Compact Car",
+      "price_per_day": 45.0,
+      "available": 7
+    },
+    {
+      "id": "TR002",
+      "type": "car_rental",
+      "provider": "RentACar",
+      "location": "London",
+      "vehicle": "SUV",
+      "price_per_day": 75.0,
+      "available": 5
+    },
+    {
+      "id": "TR003",
+      "type": "airport_transfer",
+      "provider": "QuickRide",
+      "location": "London",
+      "from": "Heathrow Airport",
+      "to": "Central London",
+      "price": 60.0,
+      "available": true
+    },
+    {
+      "id": "TR004",
+      "type": "car_rental",
+      "provider": "EuroCar",
+      "location": "Paris",
+      "vehicle": "Compact Car",
+      "price_per_day": 50.0,
+      "available": 8
+    },
+    {
+      "id": "TR005",
+      "type": "airport_transfer",
+      "provider": "ParisShuttle",
+      "location": "Paris",
+      "from": "Charles de Gaulle Airport",
+      "to": "Central Paris",
+      "price": 55.0,
+      "available": 8
+    }
+  ],
+  "bookings": [
+    {
+      "booking_id": "BK-TR-0001",
+      "transfer_id": "TR001",
+      "customer_name": "Traveler",
+      "pickup_date": "2026-03-15",
+      "pickup_time": "10:00",
+      "days": 1,
+      "email": "traveler@example.com",
+      "total_price": 45.0,
+      "status": "confirmed",
+      "booked_at": "2026-02-26T16:15:17.482541"
+    },
+    {
+      "booking_id": "BK-TR-0002",
+      "transfer_id": "TR001",
+      "customer_name": "Traveler",
+      "pickup_date": "2026-03-15",
+      "pickup_time": "10:00",
+      "days": 1,
+      "email": "traveler@example.com",
+      "total_price": 45.0,
+      "status": "confirmed",
+      "booked_at": "2026-03-02T10:50:10.274796"
+    },
+    {
+      "booking_id": "BK-TR-0003",
+      "transfer_id": "TR001",
+      "customer_name": "Traveler",
+      "pickup_date": "2026-03-15",
+      "pickup_time": "10:00",
+      "days": 1,
+      "email": "traveler@example.com",
+      "total_price": 45.0,
+      "status": "confirmed",
+      "booked_at": "2026-03-02T11:06:09.792175"
+    },
+    {
+      "booking_id": "BK-TR-0004",
+      "transfer_id": "TR005",
+      "customer_name": "Traveler",
+      "pickup_date": "2026-04-10",
+      "pickup_time": "10:00",
+      "days": 1,
+      "email": "traveler@example.com",
+      "total_price": 55.0,
+      "status": "confirmed",
+      "booked_at": "2026-03-09T15:50:49.713621"
+    },
+    {
+      "booking_id": "BK-TR-0005",
+      "transfer_id": "TR005",
+      "customer_name": "Traveler",
+      "pickup_date": "2026-04-10",
+      "pickup_time": "10:00",
+      "days": 1,
+      "email": "traveler@example.com",
+      "total_price": 55.0,
+      "status": "confirmed",
+      "booked_at": "2026-03-09T15:58:35.962576"
+    },
+    {
+      "booking_id": "BK-TR-0006",
+      "transfer_id": "TR005",
+      "customer_name": "Traveler",
+      "pickup_date": "2026-04-10",
+      "pickup_time": "10:00",
+      "days": 1,
+      "email": "traveler@example.com",
+      "total_price": 55.0,
+      "status": "confirmed",
+      "booked_at": "2026-03-09T16:01:15.333645"
+    },
+    {
+      "booking_id": "BK-TR-0007",
+      "transfer_id": "TR005",
+      "customer_name": "Traveler",
+      "pickup_date": "2026-04-10",
+      "pickup_time": "10:00",
+      "days": 1,
+      "email": "traveler@example.com",
+      "total_price": 55.0,
+      "status": "confirmed",
+      "booked_at": "2026-04-28T12:41:35.641869"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+services:
+  agentsight:
+    build:
+      context: .
+      dockerfile: script/Dockerfile.arm
+    image: agentsight:arm64
+    privileged: true
+    pid: host
+    ports:
+      - "7395:7395"
+    volumes:
+      - /sys:/sys:ro
+      - /usr:/usr:ro
+      - /lib:/lib:ro
+      - ./logs:/logs
+    command: ["record", "--comm", "python", "--log-file", "/logs/record.log"]
+    restart: unless-stopped

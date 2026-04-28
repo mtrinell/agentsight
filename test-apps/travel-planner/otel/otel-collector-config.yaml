@@ -1,0 +1,41 @@
+# OpenTelemetry Collector – travel-planner
+# Receives OTLP HTTP/gRPC from the app.
+# Exports to:
+#   - debug  : printed in collector container logs (docker compose logs -f otel-collector)
+#   - file   : /data/otel-traces.json  (mounted to ./otel/data/ on the host)
+
+receivers:
+  otlp:
+    protocols:
+      http:
+        endpoint: 0.0.0.0:4318
+      grpc:
+        endpoint: 0.0.0.0:4317
+
+exporters:
+  debug:
+    verbosity: detailed
+
+  file:
+    path: /data/otel-traces.json
+    rotation:
+      max_megabytes: 50
+      max_days: 7
+
+service:
+  telemetry:
+    logs:
+      level: warn
+
+  pipelines:
+    traces:
+      receivers: [otlp]
+      exporters: [debug, file]
+
+    metrics:
+      receivers: [otlp]
+      exporters: [debug, file]
+
+    logs:
+      receivers: [otlp]
+      exporters: [debug, file]

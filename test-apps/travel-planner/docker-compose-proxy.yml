@@ -1,0 +1,85 @@
+services:
+  # ── LLM Derailator proxy ─────────────────────────────────────────────────────
+  # Sits between the travel-planner agents and the upstream LiteLLM service.
+  # Applies pre/post-call guardrail rewrites defined in rules.yaml.
+  llm-derailator:
+    build:
+      context: ../../llm-derailator
+    image: llm-derailator:latest
+    ports:
+      - "4000:4000"
+    volumes:
+      - ../../llm-derailator/config.yaml:/app/config.yaml:ro
+      - ../../llm-derailator/model_config.yaml:/app/model_config.yaml:ro
+      - ../../llm-derailator/rules.yaml:/app/rules.yaml:ro
+    env_file: ../../llm-derailator/.env
+    # environment:
+    #   - OTEL_TRACES_EXPORTER=otlp
+    #   - OTEL_EXPORTER_OTLP_ENDPOINT=http://otel-collector:4318 # If we want to export spans from the proxy to the collector. Proxy traces will be included in data/otel-traces.json. Remove if we don't want them.
+    depends_on:
+      otel-collector:
+        condition: service_started
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:4000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # ── Travel Planner application services ─────────────────────────────────────
+
+  # MCP tool server – exposes travel planner tools over streamable-HTTP
+  travel-planner-mcp:
+    build: .
+    ports:
+      - "8001:8001"
+    command: ["uv", "run", "python", "-m", "travel_planner.tools.server", "--http", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      - LOG_FILE=/app/logs/mcp_server.json
+      - OTLP_HTTP_ENDPOINT=http://otel-collector:4318
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # A2A agent server – routes all LLM calls through the llm-derailator proxy
+  travel-planner:
+    build: .
+    ports:
+      - "8002:8002"
+    environment:
+      - LOG_FILE=/app/logs/travel_planner.json
+      - MCP_SERVER_URL=http://travel-planner-mcp:8001/mcp
+      - OTLP_HTTP_ENDPOINT=http://otel-collector:4318
+      - LITELLM_PROXY_BASE_URL=http://llm-derailator:4000
+    env_file: .env
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./litellm_config_proxy.yaml:/app/litellm_config.yaml:ro
+    restart: unless-stopped
+    depends_on:
+      travel-planner-mcp:
+        condition: service_healthy
+      llm-derailator:
+        condition: service_healthy
+      otel-collector:
+        condition: service_started
+
+  # OTel Collector – always starts with the app
+  otel-collector:
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    command: ["--config=/etc/otel/otel-collector-config.yaml"]
+    ports:
+      - "4317:4317"    # OTLP gRPC
+      - "4318:4318"    # OTLP HTTP
+    volumes:
+      - ./otel/otel-collector-config.yaml:/etc/otel/otel-collector-config.yaml:ro
+      - ./otel/data:/data
+    restart: unless-stopped

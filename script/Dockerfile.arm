@@ -1,6 +1,5 @@
-FROM --platform=linux/arm64 ubuntu:22.04
+FROM ubuntu:22.04
 
-# Prevent interactive prompts during package installation
 ENV DEBIAN_FRONTEND=noninteractive
 
 # Install build dependencies
@@ -16,21 +15,31 @@ RUN apt-get update && apt-get install -y \
     cmake \
     gcc-aarch64-linux-gnu \
     g++-aarch64-linux-gnu \
+    curl \
+    ca-certificates \
     && rm -rf /var/lib/apt/lists/*
 
-# Set working directory
+# Install Node.js 18
+RUN curl -fsSL https://deb.nodesource.com/setup_18.x | bash - \
+    && apt-get install -y nodejs \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install Rust
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+ENV PATH="/root/.cargo/bin:${PATH}"
+
 WORKDIR /agentsight
 
-# Copy the project
 COPY . .
 
-# Initialize git submodules
 RUN git config --global --add safe.directory /agentsight && \
     git submodule update --init --recursive || true
 
-# Set architecture for ARM build
 ENV ARCH=arm64
 ENV CC=aarch64-linux-gnu-gcc
 
-# Build command
-CMD ["make", "build"]
+RUN make build
+
+EXPOSE 7395
+
+ENTRYPOINT ["/agentsight/collector/target/release/agentsight"]
